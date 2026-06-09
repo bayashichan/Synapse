@@ -1,0 +1,20 @@
+name = "synapse-portal"
+compatibility_date = "2024-01-01"
+
+# 静的サイトホスティング設定
+[site]
+bucket = "./dist"
+
+# R2バケット設定
+# 添付ファイル保存用
+[[r2_buckets]]
+binding = "ATTACHMENTS"
+bucket_name = "synapse-attachments"
+
+# 設定
+[vars]
+ENVIRONMENT = "production"
+
+# カスタムドメイン設定（後で設定）
+# [env.production]
+# route = "synapse.your-domain.lg.jp/*"
