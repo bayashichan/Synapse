@@ -1,0 +1,148 @@
+.booking-page {
+    animation: fadeIn var(--transition-normal) ease;
+}
+
+.booking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-lg);
+}
+
+.booking-header h1 {
+    font-size: 1.75rem;
+}
+
+.booking-controls {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.date-input {
+    width: auto;
+}
+
+/* 凡例 */
+.booking-legend {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: var(--radius-sm);
+}
+
+/* タイムライン */
+.booking-timeline {
+    overflow-x: auto;
+}
+
+.timeline-header {
+    display: flex;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.resource-label-header {
+    width: 150px;
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.timeline-hours {
+    display: flex;
+}
+
+.timeline-hour {
+    width: 80px;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.timeline-row {
+    display: flex;
+    align-items: center;
+    height: 50px;
+    border-bottom: 1px solid var(--border-color-light);
+}
+
+.timeline-row:last-child {
+    border-bottom: none;
+}
+
+.resource-label {
+    width: 150px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.resource-icon {
+    font-size: 1.25rem;
+}
+
+.timeline-cells {
+    display: flex;
+    position: relative;
+    height: 100%;
+}
+
+.timeline-cell {
+    width: 80px;
+    flex-shrink: 0;
+    border-left: 1px dashed var(--border-color-light);
+    height: 100%;
+}
+
+.booking-block {
+    position: absolute;
+    top: 5px;
+    height: calc(100% - 10px);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: white;
+    font-size: 0.75rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    box-shadow: var(--shadow-sm);
+}
+
+.booking-block:hover {
+    transform: scale(1.02);
+    box-shadow: var(--shadow-md);
+}
+
+.booking-time {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.booking-user {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    opacity: 0.9;
+}

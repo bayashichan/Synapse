@@ -1,0 +1,499 @@
+/* ========================================
+   Synapse デザインシステム (Warm & Intellectual Theme)
+   ======================================== */
+
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Noto+Serif+JP:wght@400;600;700&display=swap');
+
+/* ========================================
+   CSS変数（デザイントークン）
+   ======================================== */
+:root {
+  /* プライマリカラー（テラコッタ/クロード風オレンジ） */
+  --color-primary-50: #fdf2ef;
+  --color-primary-100: #fcece8;
+  --color-primary-200: #f7d5c9;
+  --color-primary-300: #f0bda8;
+  --color-primary-400: #e59275;
+  --color-primary-500: #da7756;
+  /* Main Accent */
+  --color-primary-600: #c56243;
+  --color-primary-700: #a64d32;
+  --color-primary-800: #883e28;
+  --color-primary-900: #6d3322;
+
+  /* セカンダリカラー（サンドベージュ/ウォームグレー） */
+  --color-secondary-50: #f9f8f6;
+  --color-secondary-100: #f2f0eb;
+  --color-secondary-200: #e8e6df;
+  --color-secondary-300: #dcd9d0;
+  --color-secondary-400: #c6c2b6;
+  --color-secondary-500: #a8a49a;
+  --color-secondary-600: #8c8980;
+  --color-secondary-700: #716e67;
+  --color-secondary-800: #585650;
+  --color-secondary-900: #42403c;
+
+  /* アンバー/アクセント（補助色） */
+  --color-accent-50: #fffbf2;
+  --color-accent-500: #d97706;
+
+  /* ニュートラルカラー */
+  --color-gray-50: #fdfbf9;
+  --color-gray-100: #f7f5f2;
+  --color-gray-200: #eaddd7;
+  --color-gray-300: #d4cdc9;
+  --color-gray-400: #a8a29e;
+  --color-gray-500: #78716c;
+  --color-gray-600: #57534e;
+  --color-gray-700: #44403c;
+  --color-gray-800: #292524;
+  --color-gray-900: #1c1917;
+
+  /* ステータスカラー（少し落ち着いたトーン） */
+  --color-success: #5c9c73;
+  --color-warning: #e09f3e;
+  --color-error: #cc5e5e;
+  --color-info: #5faad9;
+
+  /* 背景・サーフェス（Warm Light Mode） */
+  --bg-primary: #fbf9f6;
+  /* Claude's warm background */
+  --bg-secondary: #f3f0e9;
+  /* Sidebar, Secondary */
+  --bg-tertiary: #ffffff;
+  /* Card background */
+  --bg-card: #ffffff;
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --bg-overlay: rgba(251, 249, 246, 0.85);
+
+  /* テキストカラー */
+  --text-primary: #3f3e3e;
+  /* Softer black */
+  --text-secondary: #6b6965;
+  --text-muted: #96948f;
+  --text-inverse: #ffffff;
+
+  /* ボーダー */
+  --border-color: #e6e2da;
+  --border-color-light: #f0ede6;
+
+  /* シャドウ（柔らかく温かみのある影） */
+  --shadow-sm: 0 1px 2px 0 rgba(60, 50, 40, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(60, 50, 40, 0.05), 0 2px 4px -1px rgba(60, 50, 40, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(60, 50, 40, 0.05), 0 4px 6px -2px rgba(60, 50, 40, 0.03);
+  --shadow-xl: 0 20px 25px -5px rgba(60, 50, 40, 0.05), 0 10px 10px -5px rgba(60, 50, 40, 0.03);
+  --shadow-glow: 0 0 15px rgba(218, 119, 86, 0.2);
+
+  /* スペーシング */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* ボーダー半径（少し丸みを帯びつつ、洗練された形状） */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* トランジション */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* レイアウト */
+  --sidebar-width: 260px;
+  --header-height: 64px;
+
+  /* フォント */
+  --font-serif: 'Noto Serif JP', 'Baskerville', 'Times New Roman', serif;
+  --font-sans: 'Inter', 'Noto Sans JP', system-ui, -apple-system, sans-serif;
+}
+
+/* ========================================
+   リセット・ベーススタイル
+   ======================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* ========================================
+   タイポグラフィ
+   ======================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  /* 見出しはセリフ体 */
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.5rem;
+}
+
+h4 {
+  font-size: 1.25rem;
+}
+
+h5 {
+  font-size: 1.125rem;
+}
+
+h6 {
+  font-size: 1rem;
+}
+
+p {
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+}
+
+a {
+  color: var(--color-primary-600);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+  font-weight: 500;
+}
+
+a:hover {
+  color: var(--color-primary-500);
+  text-decoration: underline;
+}
+
+/* ========================================
+   ボタンスタイル
+   ======================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  font-size: 0.9rem;
+  font-weight: 500;
+  font-family: var(--font-sans);
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: var(--color-primary-500);
+  color: white;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-600);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background: var(--color-secondary-50);
+  border-color: var(--color-primary-300);
+  color: var(--color-primary-800);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover {
+  background: rgba(0, 0, 0, 0.03);
+  color: var(--text-primary);
+}
+
+/* ========================================
+   カードスタイル
+   ======================================== */
+.card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--color-primary-200);
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-md);
+  padding-bottom: var(--spacing-md);
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+}
+
+/* ========================================
+   バッジスタイル
+   ======================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.02em;
+}
+
+.badge-primary {
+  background: var(--color-primary-100);
+  color: var(--color-primary-800);
+  border: 1px solid var(--color-primary-200);
+}
+
+.badge-error {
+  background: #fef2f2;
+  color: #991b1b;
+  border: 1px solid #fee2e2;
+}
+
+.badge-warning {
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+.badge-success {
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #dcfce7;
+}
+
+/* ========================================
+   フォーム要素
+   ======================================== */
+.input {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  outline: none;
+  transition: all var(--transition-fast);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.input:focus {
+  border-color: var(--color-primary-400);
+  box-shadow: 0 0 0 3px rgba(218, 119, 86, 0.15);
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+/* ========================================
+   グラスモーフィズム (Adjusted for Light Theme)
+   ======================================== */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ========================================
+   アニメーション
+   ======================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) ease;
+}
+
+.animate-slide-in-left {
+  animation: slideInLeft var(--transition-normal) ease;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp var(--transition-normal) ease;
+}
+
+/* ========================================
+   スクロールバー
+   ======================================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dcdcdc;
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c0c0c0;
+}
+
+/* ========================================
+   ユーティリティクラス
+   ======================================== */
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  flex-direction: column;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-sm {
+  gap: var(--spacing-sm);
+}
+
+.gap-md {
+  gap: var(--spacing-md);
+}
+
+.gap-lg {
+  gap: var(--spacing-lg);
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
