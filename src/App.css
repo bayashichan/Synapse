@@ -1,0 +1,7 @@
+/* App固有のスタイル */
+
+.app {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}

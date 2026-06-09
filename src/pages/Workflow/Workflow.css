@@ -1,0 +1,299 @@
+.workflow-page {
+    animation: fadeIn var(--transition-normal) ease;
+}
+
+.workflow-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xl);
+}
+
+.workflow-header h1 {
+    font-size: 1.75rem;
+}
+
+/* タブ */
+.workflow-tabs {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: var(--spacing-md);
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-lg);
+    background: transparent;
+    border: none;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--color-primary-400);
+    border-bottom-color: var(--color-primary-400);
+}
+
+.tab-count {
+    background: var(--bg-tertiary);
+    padding: 0.125rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+}
+
+.tab-btn.active .tab-count {
+    background: var(--color-primary-500);
+    color: white;
+}
+
+/* ワークフローリスト */
+.workflow-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.workflow-card {
+    animation: slideInUp var(--transition-normal) ease backwards;
+}
+
+.workflow-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-md);
+}
+
+.workflow-card-header h3 {
+    font-size: 1.1rem;
+}
+
+.status-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background: rgba(237, 137, 54, 0.2);
+    color: var(--color-warning);
+}
+
+.status-badge.approved {
+    background: rgba(72, 187, 120, 0.2);
+    color: var(--color-success);
+}
+
+.status-badge.rejected {
+    background: rgba(245, 101, 101, 0.2);
+    color: var(--color-error);
+}
+
+.status-badge.circulating {
+    background: rgba(66, 153, 225, 0.2);
+    color: var(--color-info);
+}
+
+.workflow-meta {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-md);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.meta-label {
+    color: var(--text-muted);
+}
+
+.workflow-progress {
+    margin-bottom: var(--spacing-lg);
+}
+
+.progress-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: var(--spacing-xs);
+}
+
+.progress-bar {
+    height: 6px;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-primary-500), var(--color-secondary-500));
+    border-radius: var(--radius-full);
+    transition: width var(--transition-normal) ease;
+}
+
+.workflow-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--border-color-light);
+}
+
+/* Workflow Detail Modal */
+.workflow-detail-modal {
+    min-width: 500px;
+    max-width: 700px;
+}
+
+.detail-meta {
+    background: var(--bg-secondary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.detail-meta p {
+    margin: var(--spacing-xs) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.detail-content h4 {
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-secondary);
+}
+
+.detail-content pre {
+    background: var(--bg-tertiary);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    white-space: pre-wrap;
+    font-family: inherit;
+    line-height: 1.6;
+}
+
+/* Form elements for workflow modals */
+.modal-body .form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.modal-body .form-group label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    font-weight: 500;
+}
+
+.modal-body .form-group input,
+.modal-body .form-group select,
+.modal-body .form-group textarea {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    font-size: 1rem;
+    background: var(--bg-primary);
+}
+
+.modal-body .form-group textarea {
+    resize: vertical;
+}
+
+/* Route Progress Visualization */
+.route-progress-section {
+    margin: var(--spacing-lg) 0;
+    padding: var(--spacing-md);
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-md);
+}
+
+.route-progress-section h4 {
+    margin-bottom: var(--spacing-md);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.route-steps-visual {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    overflow-x: auto;
+    padding: var(--spacing-sm) 0;
+}
+
+.route-step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    min-width: 80px;
+}
+
+.route-step-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: var(--spacing-xs);
+    transition: all var(--transition-fast);
+}
+
+.route-step-circle.completed {
+    background: var(--color-success);
+    color: white;
+}
+
+.route-step-circle.current {
+    background: var(--color-primary-500);
+    color: white;
+    box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.3);
+}
+
+.route-step-circle.pending {
+    background: var(--bg-secondary);
+    color: var(--text-muted);
+    border: 2px dashed var(--border-color);
+}
+
+.route-step-label {
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--text-secondary);
+    max-width: 80px;
+    word-break: break-word;
+}
+
+.route-step-line {
+    position: absolute;
+    top: 18px;
+    left: calc(50% + 20px);
+    width: calc(100% - 10px);
+    height: 2px;
+    background: var(--border-color);
+}
+
+.route-step-line.completed {
+    background: var(--color-success);
+}
+
+.route-progress-text {
+    margin-top: var(--spacing-sm);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}

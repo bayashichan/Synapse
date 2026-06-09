@@ -1,0 +1,358 @@
+.bulletin-board {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-add-post {
+    background: var(--color-primary-600);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.btn-add-post:hover {
+    background: var(--color-primary-700);
+}
+
+.bulletin-list {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.bulletin-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--bg-section);
+    border: 1px solid var(--border-color);
+    transition: all 0.2s;
+    gap: 12px;
+    border-left: 4px solid #94a3b8;
+    /* Default */
+}
+
+.bulletin-item:hover {
+    transform: translateX(4px);
+    background: white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.bulletin-item.priority-urgent {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.bulletin-item.priority-high {
+    border-left-color: #f97316;
+    background: #fff7ed;
+}
+
+.bulletin-item.priority-normal {
+    border-left-color: #94a3b8;
+}
+
+.bulletin-icon {
+    font-size: 1.2rem;
+}
+
+.bulletin-content {
+    flex: 1;
+}
+
+.bulletin-header-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.priority-badge {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+}
+
+.priority-badge.urgent {
+    background: #ef4444;
+}
+
+.priority-badge.high {
+    background: #f97316;
+}
+
+.bulletin-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin: 0;
+    line-height: 1.4;
+}
+
+.bulletin-meta {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* Modal */
+.bulletin-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(2px);
+}
+
+.bulletin-modal {
+    background: white;
+    width: 500px;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 0.95rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 16px;
+}
+
+.form-group.half {
+    flex: 1;
+}
+
+.help-text {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 4px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-cancel {
+    padding: 8px 16px;
+    background: #f1f5f9;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-submit {
+    padding: 8px 24px;
+    background: var(--color-primary-600);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Bulletin Detail Modal */
+.bulletin-detail-modal {
+    max-width: 700px;
+}
+
+.bulletin-detail-modal .detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.bulletin-detail-modal .meta-author,
+.bulletin-detail-modal .meta-date {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.bulletin-detail-modal .detail-content {
+    margin: 16px 0;
+}
+
+.bulletin-detail-modal .detail-content pre {
+    white-space: pre-wrap;
+    font-family: inherit;
+    line-height: 1.8;
+    color: var(--text-primary);
+}
+
+/* Attachments */
+.bulletin-attachment-badge {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+.detail-attachments {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.detail-attachments h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+}
+
+.attachment-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.attachment-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--bg-secondary);
+    border-radius: 6px;
+}
+
+.attachment-item .file-icon {
+    font-size: 1.3rem;
+}
+
+.attachment-item .file-name {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+.attachment-item .btn-preview {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    background: var(--color-primary-500);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.attachment-item .btn-preview:hover {
+    background: var(--color-primary-600);
+}
+
+/* Attachment chips in form */
+.attachments-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.attachment-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: var(--bg-tertiary);
+    border-radius: 16px;
+    font-size: 0.85rem;
+}
+
+.attachment-chip button {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.attachment-chip button:hover {
+    color: var(--color-danger);
+}
+
+.btn-add-attachment {
+    padding: 6px 12px;
+    background: none;
+    border: 1px dashed var(--border-color);
+    border-radius: 6px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+.btn-add-attachment:hover {
+    border-color: var(--color-primary-500);
+    color: var(--color-primary-600);
+}
